@@ -1,0 +1,385 @@
+本文介绍IOS 推拉流SDK 控制器内所有API方法，及错误码或枚举
+
+# **1. 控制器API及监听回调说明**
+- manager是所有功能的控制器，具体功能及使用方式请查看demo或开发指南。
+- 监听回调是指功能操作、状态、错误等SDK发起的异步监听回调。
+
+## **1. 1推流控制器API及回调说明**
+- MZPushStreamManager 管理器介绍
+
+```objective-c
+//状态变化回调
+@property (nonatomic, weak) id<MZAVCaptureDelegate> stateDelegate;
+//预览view
+@property (nonatomic, strong) UIView *preview;
+/**
+ 初始化（设置默认录音录像配置）
+ */
+-(instancetype)init:(MZAudioEncoderType)audioEncoderType videoEncoderType:(MZVideoEncoderType)videoEncoderType;
+
+/**
+ 录音配置
+ bitrate;//可自由设置
+ channelCount;//可选 1 2
+ sampleRate;//可选 44100 22050 11025 5500
+ sampleSize;//可选 16 8
+ */
+-(void) audioConfigDeploy:(long)audioBitrate channelCount:(int)channelCount sampleSize:(int)sampleSize sampleRate:(int)sampleRate;
+
+
+/**
+ 视频配置
+ width;//可选，系统支持的分辨率，采集分辨率的宽
+ height;//可选，系统支持的分辨率，采集分辨率的高
+ bitrate;//自由设置
+ fps;//自由设置
+ dataFormat;//目前软编码只能是X264_CSP_NV12，硬编码无需设置
+ orientation;//推流方向
+  推流分辨率宽高，目前不支持自由设置，只支持旋转。
+  UIInterfaceOrientationLandscapeLeft 和 UIInterfaceOrientationLandscapeRight 为横屏，其他值均为竖屏。
+ */
+-(void) videoConfigDeploy: (int)width height:(int)height bitrate:(int)bitrate fps:(int)fps dataFormat:(int)dataFormat orientation:(int)orientation;
+
+//开始直播
+-(BOOL) startCaptureWithRtmpUrl:(NSString *)rtmpUrl;
+
+//停止直播
+-(void) stopCapture;
+
+//切换摄像头
+-(void) switchCamera;
+
+//美颜开关
+- (void)setBeautyFace:(BOOL)beautyFace;
+
+//镜像开关
+-(void)setMirroring:(BOOL)isMirroring;
+
+//修改fps
+-(void) updateFps:(NSInteger) fps;
+
+
+-(BOOL) isPlugFlow;
+//是否正在推流
+-(BOOL) isCapturing;
+```
+- MZAVCaptureDelegate 回调介绍
+
+```objective-c
+-(void) avCapture:(mz_rtmp_state) fromState toState:(mz_rtmp_state) toState;//推流状态回调
+mz_rtmp_state//参考AIP介绍
+mz_rtmp_state//参考API介绍
+```
+
+## **1. 2播放控制器API及回调说明**
+MZMediaPlayerView 方法介绍
+
+```objective-c
+-(void)playerViewWithUrl:(NSString*)urlString WithView:(UIView*)view WithDelegate:(UIViewController*)viewController;//初始化播放器
+- (void)setIsFullScreen:(BOOL)isFullScreen;//是否全屏
+- (void)playerWillShow;//显示播放
+- (void)playerWillHide;//隐藏播放
+-(void)pausePlayer;//暂停
+-(void)startPlayer;//开始播放
+-(void)seekTo:(NSTimeInterval*)progress;//快进退
+- (void)showPreviewImage:(NSString *)imagePath;//网络预览图
+- (void)showLocalPreviewImage:(NSString *)imageName;//本地预览图
+```
+MZMediaPlayerView 变量介绍
+```objective-c
+@property (nonatomic, weak)   id<MZMediaPlayerViewDelegate> delegate;//播放器UI控制delegate
+@property (nonatomic, strong) SYMediaControl   *mediaControl;//播放器控制栏view 可更改ui
+@property (nonatomic, assign) BOOL              shouldAutoplay;//是否自动播放
+@property (nonatomic, assign) BOOL              isFullScreen;//是否全屏
+@property (nonatomic, assign) BOOL              pushPlayerPause;//是否push到下个界面
+@property (nonatomic, assign) NSString  *     historyPlayingTime;//历史播放时间
+@property (nonatomic, strong) UIView *        preview;//播放view
+@property (nonatomic, strong) MZPlayerManager * playerManager;//控制播放器
+@property(nonatomic, weak)id<MZPlayerDelegate> playerDelegate;//播放状态回调
+```
+
+
+MZPlayerManager 管理器方法介绍
+```objective-c
+- (instancetype)initWithContentURL:(NSURL *)aUrl frame:(CGRect)frame;//初始化
+- (instancetype)initWithContentURLString:(NSString *)aUrlString frame:(CGRect)frame;//初始化
+- (void)prepareToPlay;//准备播放
+- (void)play;//播放
+- (void)pause;//暂停
+- (void)stop;//停止
+- (BOOL)isPlaying;//是否播放
+- (void)shutdown;//关闭
+- (int64_t)trafficStatistic;//实时下载速度
+- (float)dropFrameRate;//bit率
+-(void)setViewFrame:(CGRect)frame;//设置frame
+- (void)setPauseInBackground:(BOOL)pause;//有背景方式暂停
+- (BOOL)isVideoToolboxOpen;//解码器是否开启 是否开始解码
++ (void)setLogReport:(BOOL)preferLogReport;//是否开启日志
++ (void)setLogLevel:(IJKLogLevel)logLevel;//设置指定位置log输出
++ (BOOL)checkIfFFmpegVersionMatch:(BOOL)showAlert;//检查ffmpeg版本匹配
++ (BOOL)checkIfPlayerVersionMatch:(BOOL)showAlert
+                          version:(NSString *)version;//检查player版本匹配
+- (void)didShutdown;//关闭
+```
+MZPlayerDelegate 播放状态回调
+
+```objective-c
+/**
+ 开始播放状态回调
+ */
+- (void)loadStateDidChange:(MZMPMovieLoadState)type;
+/**
+ 播放结束状态 包含异常停止
+ */
+- (void)moviePlayBackDidFinish:(MZMPMovieFinishReason)type;
+
+/**
+ 是否准备完成
+ */
+- (void)mediaIsPreparedToPlayDidChange;
+/**
+ 播放状态回调
+ */
+- (void)moviePlayBackStateDidChange:(MZMPMoviePlaybackState)type;
+
+/**
+ 加载第一个画面
+ */
+- (void)moviePlayFirstVideoFrameRendered;
+
+
+```
+
+MZMediaPlayerViewDelegate 播放器控件回调
+
+```objective-c
+/**
+ *  全屏/非全屏切换
+ */
+- (void)playerView:(MZMediaPlayerView *)player fullscreen:(BOOL)fullscreen;
+/**
+ *  播放失败
+ */
+- (void)playerViewFailePlay:(MZMediaPlayerView *)player;
+
+- (BOOL)playerViewWillBeginPlay:(MZMediaPlayerView *)player;
+/**
+ 播放按钮
+ */
+- (void)playerPlayClick:(BOOL)isPlay;
+/**
+ 快进退 进度回调
+ */
+-(void)playerSeekProgress:(NSTimeInterval)progress;
+
+/**
+ 快进退 手势回调
+ */
+-(void)playerSeekLocation:(float)location;
+
+/**
+ 声音大小手势回调
+ */
+-(void)playerVoiceSize:(float)size;
+/**
+ 亮度手势回调
+ */
+-(void)playerLuminance:(float)luminance;
+- (void)isPlayToolsShow:(BOOL)isShow;//是否显示下方工具栏
+```
+### **1.3业务功能控制器API及回调说明**
+MZSDKBusinessManager管理器方法介绍
+```objective-c
+//获取主播信息
++ (void)reqHostInfo:(NSString*)ticketId success:(void (^)(MZHostModel*  responseObject))success failure:(void (^)(NSError *error))failure;
+//视频详情
++ (void)reqPlayInfo:(NSString*)ticketId success:(void (^)(MZMoviePlayerModel*  responseObject))success failure:(void (^)(NSError *error))failure;
+
+//回放历史数据
++(void)reqChatHistoryWith :(NSString *)ticketId  offset : (NSInteger)offset limit :(NSInteger)limit last_id:(NSString *)last_id success:(void(^)(NSMutableArray *responseObject))success failure:(void(^)(NSError * error))failure;
+//活动商品列表
++(void)reqGoodsList:(NSString *)ticketId offset : (NSInteger)offset limit :(NSInteger)limit success:(void(^)(id responseObject))success failure:(void(^)(NSError * error))failure;
+//获取在线用户
++(void)reqGetUserList:(NSString *)ticketId offset :(NSInteger)offset limit :(NSInteger)limit success:(void(^)(id responseObject))success failure:(void(^)(NSError * error))failure;
+```
+MZHostModel介绍
+```objective-c
+@property (nonatomic ,copy) NSString *uid; //用户id
+@property (nonatomic ,copy) NSString *nickname;//用户名
+@property (nonatomic ,copy) NSString *avatar;//用户头像
+```
+MZMoviePlayerModel介绍
+```objective-c
+@property (nonatomic,strong) NSString * channel_id;//频道ID
+@property (nonatomic,strong) NSString * cover;//活动封面
+@property (nonatomic,assign) int status;// 直播状态 1:直播 2:回放 3:断流
+@property (nonatomic,assign) int live_type; // 直播类型 0:视频 1:语音
+@property (nonatomic ,strong)NSString *popular;//活动pv
+@property (nonatomic ,strong)MZMoviePlayerMsg_conf *msg_config;
+@property (nonatomic ,strong)MZMoviePlayerChat_conf *chat_config;
+@property (nonatomic ,strong)MZMoviePlayerVideoModel *video;
+@property (nonatomic ,strong)NSString *chat_uid;
+@property (nonatomic,assign) int view_mode;// 观看权限 1:免费 2:vip 3:付费 4:密码  5:白名单观看 6:F码观看
+@property (nonatomic ,strong)NSString *ticket_id;
+@property (nonatomic,assign) int user_status;// 用户状态 1:正常 2:被踢出 3:禁言
+@property (nonatomic ,strong)NSString *like_num;// 用户点赞数量
+@property (nonatomic,strong)NSString *uv;
+@property (nonatomic,assign)int *live_style;// 直播样式 0:横屏 1:竖屏
+```
+MZMoviePlayerVideoModel介绍
+```objective-c
+@property (nonatomic ,strong)NSString *url;//播放url
+@property (nonatomic ,strong)NSString *http_url;//http地址
+```
+MZMoviePlayerChat_conf介绍
+```objective-c
+@property (nonatomic ,strong)NSString *pub_url;//发消息地址
+@property (nonatomic ,strong)NSString *receive_url;//收消息地址
+@property (nonatomic ,strong)NSString *room;//房间id
+@property (nonatomic ,strong)NSString *chat_uid;//自己在直播间内的id
+```
+MZMoviePlayerMsg_conf介绍
+```objective-c
+@property (nonatomic ,strong)NSString *msg_srv;
+@property (nonatomic ,strong)NSString *msg_listen_srv;
+@property (nonatomic ,strong)NSString *pub_url;
+@property (nonatomic ,strong)NSString *msg_online_srv;//长连接地址
+@property (nonatomic ,strong)NSString *domain;
+@property (nonatomic ,strong)NSString *room;
+@property (nonatomic ,strong)NSString *msg_token;//消息token
+@property (nonatomic ,strong)NSString *chat_uid;
+```
+### **1.4互动消息控制器API及回调说明**
+MZChatKitManager介绍
+```objective-c
+/*!
+ 直播发送聊天信息
+ */
+ +(void)sendText:(NSString *)msgText host:(NSString *)hostUrl token:(NSString *)token userID:(NSString*)userID userNickName:(NSString*)userNickName userAvatar:(NSString*)userAvatar isBarrage:(BOOL)isBarrage success:(void(^)(MZLongPollDataModel * msgModel))success failure:(void(^)(NSError * error))failure;
+
+/*!
+ 直播长连接
+ */
+- (void)setLongPoll:(NSString *)receive_url;
+/*!
+ 断开直播长连接
+ */
+- (void)closeLongPoll;
+
+//直播发起不需要连接socketIO
+/*!
+ 直播socketIO
+ */
+- (void)setSocketIO:(NSString *)srv token:(NSString*)token block:(socketCreatBlock)block;
+/*!
+ 关闭直播socketIO
+ */
+
+-(void)sendSocketMessageWithEvent:(NSString *)event content:(NSArray *)content;
+
+
+- (void)closeSocketIO;
+//启动及时消息及socket
+-(void)startTimelyChar:(NSString*)ticket_id receive_url:(NSString*)receive_url srv:(NSString *)srv token:(NSString*)token;
+```
+MZChatKitDelegate回调介绍
+```objective-c
+/*!
+ 直播时参会人数发生变化
+ */
+-(void)activityOnlineNumberdidchange:(NSString * )onlineNo;
+/*!
+ 直播时礼物数发生变化
+ */
+-(void)activityOnlineNumGiftchange:(NSString *)onlineGiftMoney;
+/*!
+ 直播时收到一条新消息
+ */
+-(void)activityGetNewMsg:(MZLongPollDataModel * )msg;
+```
+MZLongPollDataModel介绍
+```objective-c
+//数据解析
++(MZLongPollDataModel *)initWithDict:(NSDictionary *)data;
+
+//历史数据解析
++ (MZLongPollDataModel *)initWithChatHistoryDict:(NSDictionary *)dictionary;
+```
+```objective-c
+@property (nonatomic ,copy) NSString *id ;
+@property (nonatomic,copy) NSString * userId;
+@property (nonatomic,copy) NSString * accountId;
+@property (nonatomic,copy) NSString * userName;
+@property (nonatomic,copy) NSString * userAvatar;
+@property (nonatomic,copy) NSString * room;
+@property (nonatomic,assign) MsgType    event; //消息类型
+@property (nonatomic,copy) NSString * time;
+@property (nonatomic,copy) NSString * app;
+@property (nonatomic,copy) NSString * realRoom;
+@property (nonatomic,assign) UserRoleType role;
+@property (nonatomic,strong) MZActMsg * data;
+@property (nonatomic,strong)NSString    *goods_name;
+@property (nonatomic,assign)int         goods_id;
+@property (nonatomic,strong)NSString    *goods_pic;
+@property (nonatomic,assign)int         buy_num;
+@property (nonatomic,strong) NSString * imgSrc;
+```
+# **2.枚举、状态常亮、错误码描述**
+### **2.1播放器枚举介绍**
+IJKLogLevel 指定位置输出log
+
+```objective-c
+k_MZ_LOG_UNKNOWN //不输出
+k_MZ_LOG_DEFAULT //默认输出
+k_MZ_LOG_VERBOSE 
+k_MZ_LOG_DEBUG  
+k_MZ_LOG_INFO 
+k_MZ_LOG_WARN 
+k_MZ_LOG_ERROR 
+k_MZ_LOG_FATAL
+k_MZ_LOG_SILENT 
+```
+MZMPMovieLoadState 开始播放状态
+
+```objective-c
+MZMPMovieLoadStateUnknown  //不确定
+MZMPMovieLoadStatePlayable  //可播放
+MZMPMovieLoadStatePlaythroughOK   //播放
+MZMPMovieLoadStateStalled //失效
+```
+MZMPMovieFinishReason 结束状态
+
+```objective-c
+MZMPMovieFinishReasonPlaybackEnded,//播放结束
+MZMPMovieFinishReasonPlaybackError,//结束失败
+MZMPMovieFinishReasonUserExited//用户退出
+```
+MZMPMoviePlaybackState 播放状态
+
+```objective-c
+MZMPMoviePlaybackStateStopped,//停止
+MZMPMoviePlaybackStatePlaying,//正在播放
+MZMPMoviePlaybackStatePaused,//暂停
+MZMPMoviePlaybackStateInterrupted,//中断
+MZMPMoviePlaybackStateSeekingForward,//快进
+MZMPMoviePlaybackStateSeekingBackward,//后退
+MZInitPlayerError//播放错误
+```
+
+
+
+### **2.2推流枚举**
+mz_rtmp_state推流状态
+
+```objective-c
+mz_rtmp_state_idle,//默认情况
+mz_rtmp_state_connecting,//连接中
+mz_rtmp_state_connected,//连接成功
+mz_rtmp_state_opened,//已打开，可以streaming了
+mz_rtmp_state_closed,//关闭，发送后回到idle状态
+mz_rtmp_state_error_write,//写入失败，发送完毕回到open状态
+mz_rtmp_state_error_open,//打开失败，发送后回到idle
+mz_rtmp_state_error_net,//多次连接失败，网络错误
+```
+
+
