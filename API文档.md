@@ -516,7 +516,7 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
 - (BOOL)taskExits:(NSURL *)url;
 ```
 
-## 3.3 下载任务的各种控制
+## 3.4 下载任务的各种控制
 ```
 /**
  开始所有的任务
