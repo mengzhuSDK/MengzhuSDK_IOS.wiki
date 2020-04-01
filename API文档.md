@@ -406,7 +406,25 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
  */
 - (void)downloaderPause:(MZDownLoader *)download;
 ```
-## 3.2 下载任务的增删改查
+
+### 3.2 给下载任务添加代理
+```
+/**
+ 给某个任务添加代理
+ 
+ @param target 接受代理的target
+ @param loader 任务模型
+ */
+- (void)addDelegateWithTarget:(id)target loader:(MZDownLoader *)loader;
+/**
+ 给某个任务移除代理
+ 
+ @param loader 任务模型
+ */
+- (void)removeDelegateWithLoader:(MZDownLoader *)loader;
+```
+
+## 3.3 下载任务的增删改查
 ```
 /**
  添加下载任务
@@ -476,7 +494,7 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
  */
 - (NSMutableArray <MZDownLoader *>*)getAllTaskWithPage:(NSInteger)page number:(NSInteger)number;
 ```
-## 3.3 获取下载任务的各种状态
+## 3.4 获取下载任务的各种状态
 ```
 /**
  获取某个任务的状态
@@ -516,7 +534,7 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
 - (BOOL)taskExits:(NSURL *)url;
 ```
 
-## 3.4 下载任务的各种控制
+## 3.5 下载任务的各种控制
 ```
 /**
  开始所有的任务
