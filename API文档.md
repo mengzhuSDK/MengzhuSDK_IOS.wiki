@@ -382,4 +382,27 @@ mz_rtmp_state_error_open,//打开失败，发送后回到idle
 mz_rtmp_state_error_net,//多次连接失败，网络错误
 ```
 
-
+# 3. 下载器
+## 3.1 下载任务回调接受
+```
+/**
+ 单个任务下载成功
+ */
+-(void)downloaderFinished:(MZDownLoader *)download;
+/**
+ 单个任务下载失败
+ */
+-(void)downloaderFailed:(MZDownLoader *)download;
+/**
+ 单个任务的下载进度
+ */
+-(void)downloader:(MZDownLoader *)download Progress:(double)progess;
+/**
+ 单个任务下载开始/继续
+ */
+- (void)downloaderStart:(MZDownLoader *)download;
+/**
+ 单个任务下载暂停
+ */
+- (void)downloaderPause:(MZDownLoader *)download;
+```
