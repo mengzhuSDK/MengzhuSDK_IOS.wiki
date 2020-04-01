@@ -383,7 +383,7 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
 ```
 
 # 3. 下载器
-## 3.1 下载任务回调接受
+## 3.1 下载任务回调
 ```
 /**
  单个任务下载成功
@@ -405,4 +405,75 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
  单个任务下载暂停
  */
 - (void)downloaderPause:(MZDownLoader *)download;
+```
+## 3.2 下载任务的增删改查
+```
+/**
+ 添加下载任务
+ 
+ @param url 下载地址
+ */
+- (void)addDownloadWithM3u8URL:(NSURL *)url completeBlock:(void (^)(MZDownLoader *downloader, NSString *errorString))completeBlock;
+
+/**
+ 通过下载链接，获取下载模型
+ 
+ @param url 下载地址
+ @return MZDownLoader
+ */
+- (MZDownLoader * _Nullable)getDownLoader:(NSURL *)url;
+
+/**
+ 获取全部任务
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllTask;
+
+/**
+ 获取所有未完成的下载任务
+ 
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllNotCompleteTask;
+
+/**
+ 获取所有已完成的下载任务
+ 
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllCompleteTask;
+
+/**
+ 获取所有执行中的任务
+ 
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllDownLoadingTask;
+
+/**
+ 分页获取所有已经完成的任务
+ 
+ @param page 当前页，不能小于1
+ @param number 每页数量，不能小于1
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllCompleteTaskWithPage:(NSInteger)page number:(NSInteger)number;
+
+/**
+ 分页获取所有未完成的普通任务
+ 
+ @param page 当前页，不能小于1
+ @param number 每页数量，不能小于1
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllNotCompleteTaskWithPage:(NSInteger)page number:(NSInteger)number;
+
+/**
+ 分页获取所有下载任务
+ 
+ @param page 当前页，不能小于1
+ @param number 每页数量，不能小于1
+ @return 返回模型列表，为空则返回空
+ */
+- (NSMutableArray <MZDownLoader *>*)getAllTaskWithPage:(NSInteger)page number:(NSInteger)number;
+
 ```
