@@ -407,7 +407,7 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
 - (void)downloaderPause:(MZDownLoader *)download;
 ```
 
-### 3.2 给下载任务添加代理
+## 3.2 给下载任务添加代理
 ```
 /**
  给某个任务添加代理
