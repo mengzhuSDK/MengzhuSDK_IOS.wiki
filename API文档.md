@@ -475,5 +475,80 @@ mz_rtmp_state_error_net,//多次连接失败，网络错误
  @return 返回模型列表，为空则返回空
  */
 - (NSMutableArray <MZDownLoader *>*)getAllTaskWithPage:(NSInteger)page number:(NSInteger)number;
+```
+## 3.3 获取下载任务的各种状态
+```
+/**
+ 获取某个任务的状态
+ 
+ @param loader 任务模型
+ @return MZDownLoaderState
+ */
+- (MZDownLoaderState)getTaskState:(MZDownLoader *)loader;
+
+/**
+ 获取某个任务的大小（只有下载完成才会获取到）
+ 
+ @param loader 任务模型
+ @return 文件大小字符串 eg. 3.5M
+ */
+- (NSString *)getFileSize:(MZDownLoader *)loader;
+
+/**
+ 获取某个任务的m3u8的下载地址
+ 
+ @param loader 任务模型
+ */
+- (NSString *)getTaskM3U8DownLoadURLString:(MZDownLoader *)loader;
+
+/**
+ 获取某个任务的当前缓存进度
+ 
+ @param loader 任务模型
+ */
+- (double)getTaskCacheProgress:(MZDownLoader *)loader;
+
+/**
+ 下载任务是否存在
+ @param url 下载地址
+ @return bool
+ */
+- (BOOL)taskExits:(NSURL *)url;
+```
+
+## 3.3 下载任务的各种控制
+```
+/**
+ 开始所有的任务
+ */
+- (void)startAll;
+/**
+ 开始/继续单一任务
+ 
+ @param loader 任务模型
+ */
+- (BOOL)start:(MZDownLoader *)loader;
+
+/**
+ 暂停所有的任务
+ */
+- (void)pauseAll;
+/**
+ 暂停单一任务
+ 
+ @param loader 任务模型
+ */
+- (void)pause:(MZDownLoader *)loader;
+
+/**
+ 取消所有的任务，删除不可恢复
+ */
+- (void)cancelAll;
+/**
+ 取消单一任务，，删除不可恢复
+ 
+ @param loader 任务模型
+ */
+- (void)cancel:(MZDownLoader *)loader;
 
 ```
