@@ -13,62 +13,92 @@
 //预览view
 @property (nonatomic, strong) UIView *preview;
 /**
- 初始化（设置默认录音录像配置）
+ * 初始化
+ *
+ * @param videoSessionPreset 视频分辨率(码率，帧率fps, 都是根据分辨率自动配置的最优选项)
+ * @param outputImageOrientation 直播方向
+ * @return self
  */
--(instancetype)init:(MZAudioEncoderType)audioEncoderType videoEncoderType:(MZVideoEncoderType)videoEncoderType;
+-(instancetype) initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
+                    outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
 
 /**
- 录音配置
- bitrate;//可自由设置
- channelCount;//可选 1 2
- sampleRate;//可选 44100 22050 11025 5500
- sampleSize;//可选 16 8
+ * 初始化
+ *
+ * @param videoSessionPreset 分辨率
+ * @param videoBitRate 码率 单位是 bps
+ * @param videoFrameRate 帧率fps
+ * @param outputImageOrientation 直播方向
+ * @return self
  */
--(void) audioConfigDeploy:(long)audioBitrate channelCount:(int)channelCount sampleSize:(int)sampleSize sampleRate:(int)sampleRate;
-
+-(instancetype) initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
+                              videoBitRate:(NSUInteger)videoBitRate
+                            videoFrameRate:(NSUInteger)videoFrameRate
+                    outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
 
 /**
- 视频配置
- width;//可选，系统支持的分辨率，采集分辨率的宽
- height;//可选，系统支持的分辨率，采集分辨率的高
- bitrate;//自由设置
- fps;//自由设置
- dataFormat;//目前软编码只能是X264_CSP_NV12，硬编码无需设置
- orientation;//推流方向
-  推流分辨率宽高，目前不支持自由设置，只支持旋转。
-  UIInterfaceOrientationLandscapeLeft 和 UIInterfaceOrientationLandscapeRight 为横屏，其他值均为竖屏。
+ * 开始直播
+ *
+ * @param rtmpUrl 推流地址
+ * @return 是否成功
  */
--(void) videoConfigDeploy: (int)width height:(int)height bitrate:(int)bitrate fps:(int)fps dataFormat:(int)dataFormat orientation:(int)orientation;
-
-//开始直播
 -(BOOL) startCaptureWithRtmpUrl:(NSString *)rtmpUrl;
 
-//停止直播
+/**
+ * 停止直播
+ */
 -(void) stopCapture;
 
-//切换摄像头
--(void) switchCamera;
+/**
+ * 切换摄像头
+ *
+ * @param isFront 是否设置为前置摄像头
+ */
+-(void) switchCameraIsFront:(BOOL)isFront;
 
-//美颜开关
-- (void)setBeautyFace:(BOOL)beautyFace;
+/**
+ * 美颜开关
+ */
+- (void) setBeautyFace:(BOOL)beautyFace;
 
-//镜像开关
--(void)setMirroring:(BOOL)isMirroring;
+/**
+ * 镜像开关
+ */
+-(void) setMirroring:(BOOL)isMirroring;
 
-//修改fps
--(void) updateFps:(NSInteger) fps;
+/**
+ * 设置是否静音
+ */
+-(void) setMute:(BOOL)isMute;
 
+/**
+ * 开启闪光灯（只有后置摄像头有此功能）
+ */
+-(BOOL) setTorch:(BOOL)isTorch;
 
--(BOOL) isPlugFlow;
-//是否正在推流
+/**
+ * 是否正在推流
+ */
 -(BOOL) isCapturing;
+
 ```
 - MZAVCaptureDelegate 回调介绍
 
 ```objective-c
+/**
+ * 直播状态的变更
+ *
+ * @param fromState 更改前的状态
+ * @param toState 更改后的状态
+ */
 -(void) avCapture:(mz_rtmp_state) fromState toState:(mz_rtmp_state) toState;//推流状态回调
 mz_rtmp_state//参考AIP介绍
-mz_rtmp_state//参考API介绍
+/**
+ * 获取实时码率
+ *
+ * @param currentBandwidth 带宽
+ */
+-(void) videoBitrateCurrentBandwidth:(CGFloat)currentBandwidth;
 ```
 
 ## **1. 2播放控制器API及回调说明**
