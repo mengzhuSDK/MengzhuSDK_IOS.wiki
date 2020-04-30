@@ -21,7 +21,7 @@
  */
 -(instancetype) initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
-
+MZCaptureSessionPreset//参考AIP介绍
 /**
  * 初始化
  *
@@ -35,7 +35,7 @@
                               videoBitRate:(NSUInteger)videoBitRate
                             videoFrameRate:(NSUInteger)videoFrameRate
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
-
+MZCaptureSessionPreset//参考AIP介绍
 /**
  * 开始直播
  *
@@ -410,6 +410,14 @@ mz_rtmp_state_closed,//关闭，发送后回到idle状态
 mz_rtmp_state_error_write,//写入失败，发送完毕回到open状态
 mz_rtmp_state_error_open,//打开失败，发送后回到idle
 mz_rtmp_state_error_net,//多次连接失败，网络错误
+```
+
+MZCaptureSessionPreset直播视频分辨率
+
+```objective-c
+MZCaptureSessionPreset360x640 = 0,//低分辨率
+MZCaptureSessionPreset540x960 = 1,//中分辨率
+MZCaptureSessionPreset720x1280 = 2//高分辨率
 ```
 
 # 3. 下载器
