@@ -36,7 +36,10 @@
 # **4. SDK配置及介绍**
 本文是根据附加demo来介绍SDK集成，可在已下载的SDK文件路径下引入demo项目。通过查看demo可了解更多详细功能。
 ## **4. 1 工具包及资源文件接入介绍**
-当前版本支持framework工具包方式接入，暂不支持CocoaPods方式接入，如需要CocoaPods方式接入请等待后续版本。
+本项目支持cocoapods安装，只需要将如下代码添加到Podfile中：
+`pod 'MZMediaSDK'`
+执行pod install或pod update，目前最新版本 1.0.2.
+
 ### **- SDK工具包及导入介绍**
     MZMediaSDK.framework
 a 将工具包MZMediaSDK.framework复制到项目目录下，进入`project` 设置界面选择`Linked Frameworks andLibraries`点击`+`选择项目内的framework工具包点完成。
