@@ -37,7 +37,7 @@
 本文是根据附加demo来介绍SDK集成，可在已下载的SDK文件路径下引入demo项目。通过查看demo可了解更多详细功能。
 ## **4. 1 工具包及资源文件接入介绍**
 本项目支持cocoapods安装，只需要将如下代码添加到Podfile中：
-`pod 'MZMediaSDK'`
+### pod 'MZMediaSDK'
 执行pod install或pod update，目前最新版本 1.0.2.
 
 ### **- SDK工具包及导入介绍**
