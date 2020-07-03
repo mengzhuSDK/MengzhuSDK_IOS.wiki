@@ -1,1 +1,1 @@
-Welcome to the GMMengzhuSDK_IOS wiki!
+Welcome to the MengzhuSDK_IOS wiki!
