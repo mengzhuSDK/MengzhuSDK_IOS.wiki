@@ -102,7 +102,7 @@ mz_rtmp_state//参考AIP介绍
 ```
 
 ## **1.2 播放控制器API及回调说明**
-MZMediaPlayerView 方法介绍
+MZMediaPlayerView - 视频展示的界面和控制栏工具（demo里的视频的任何操作和状态回调都通过此类）
 
 ```objective-c
 /**
@@ -148,39 +148,113 @@ MZMediaPlayerView 方法介绍
 
 MZMediaPlayerView 变量介绍
 ```objective-c
-@property (nonatomic, weak)   id<MZMediaPlayerViewDelegate> delegate;//播放器UI控制delegate
-@property (nonatomic, strong) SYMediaControl   *mediaControl;//播放器控制栏view 可更改ui
-@property (nonatomic, assign) BOOL              shouldAutoplay;//是否自动播放
-@property (nonatomic, assign) BOOL              isFullScreen;//是否全屏
-@property (nonatomic, assign) BOOL              pushPlayerPause;//是否push到下个界面
-@property (nonatomic, assign) NSString  *     historyPlayingTime;//历史播放时间
-@property (nonatomic, strong) UIView *        preview;//播放view
-@property (nonatomic, strong) MZPlayerManager * playerManager;//控制播放器
-@property(nonatomic, weak)id<MZPlayerDelegate> playerDelegate;//播放状态回调
+@property (nonatomic, weak)   id<MZMediaPlayerViewToolDelegate> toolDelegate;//工具栏代理
+@property (nonatomic, weak)   id<MZMediaPlayerViewPlayDelegate> playDelegate;//播放器代理
+
+@property (nonatomic, assign) BOOL                        shouldAutoplay;//是否自动播放
+@property (nonatomic, assign) BOOL                        isFullScreen;//是否全屏播放
+@property (nonatomic, assign) BOOL                        pushPlayerPause;//是否push到下个界面
+@property (nonatomic, assign) NSString                    *historyPlayingTime;//历史播放时间
+@property (nonatomic, strong) UIView                      *preview;//预览view
+@property (nonatomic, strong) MZPlayerManager             *playerManager;//控制播放器
 ```
 
-
-MZPlayerManager 管理器方法介绍
+MZMediaPlayerViewToolDelegate 播放栏工具代理
 ```objective-c
-- (instancetype)initWithContentURL:(NSURL *)aUrl frame:(CGRect)frame;//初始化
-- (instancetype)initWithContentURLString:(NSString *)aUrlString frame:(CGRect)frame;//初始化
-- (void)prepareToPlay;//准备播放
-- (void)play;//播放
-- (void)pause;//暂停
-- (void)stop;//停止
-- (BOOL)isPlaying;//是否播放
-- (void)shutdown;//关闭
-- (int64_t)trafficStatistic;//实时下载速度
+/**
+ 全屏/非全屏切换
+ */
+- (void)playerView:(MZMediaPlayerView *)player fullscreen:(BOOL)fullscreen;
+/**
+ 播放按钮
+ */
+- (void)playerPlayClick:(BOOL)isPlay;
+/**
+ 快进退 进度回调
+ */
+- (void)playerSeekProgress:(NSTimeInterval)progress;
+/**
+ 快进退 手势回调
+ */
+- (void)playerSeekLocation:(float)location;
+/**
+ 声音大小手势回调
+ */
+- (void)playerVoiceSize:(float)size;
+/**
+ 亮度手势回调
+ */
+- (void)playerLuminance:(float)luminance;
+/**
+ 是否显示下方工具栏
+ */
+- (void)isPlayToolsShow:(BOOL)isShow;
+```
+
+MZMediaPlayerViewPlayDelegate 播放的状态回调
+```objective-c
+/**
+ 开始播放状态回调
+ */
+- (void)loadStateDidChange:(MZMPMovieLoadState)type;
+/**
+ 播放中状态回调
+ */
+- (void)moviePlayBackStateDidChange:(MZMPMoviePlaybackState)type;
+/**
+ 播放结束状态 包含异常停止
+ */
+- (void)moviePlayBackDidFinish:(MZMPMovieFinishReason)type;
+/**
+ 已经准备好，开始播放
+ */
+- (void)mediaIsPreparedToPlayDidChange;
+/**
+ 播放失败
+ */
+- (void)playerViewFailePlay:(MZMediaPlayerView *)player;
+```
+
+MZPlayerManager 播放管理器方法介绍
+```objective-c
+///初始化
+- (instancetype)initWithContentURL:(NSURL *)aUrl movieModel:(MZMPMovieScalingMode)movieModel frame:(CGRect)frame isLive:(BOOL)isLive;
+///初始化
+- (instancetype)initWithContentURLString:(NSString *)aUrlString movieModel:(MZMPMovieScalingMode)movieModel frame:(CGRect)frame isLive:(BOOL)isLive;
+///准备播放
+- (void)prepareToPlay;
+///播放
+- (void)play;
+///暂停
+- (void)pause;
+///停止
+- (void)stop;
+///是否播放
+- (BOOL)isPlaying;
+///销毁
+- (void)shutdown;
+///实时下载速度
+- (int64_t)trafficStatistic;
+///bit率
 - (float)dropFrameRate;//bit率
--(void)setViewFrame:(CGRect)frame;//设置frame
-- (void)setPauseInBackground:(BOOL)pause;//有背景方式暂停
-- (BOOL)isVideoToolboxOpen;//解码器是否开启 是否开始解码
-+ (void)setLogReport:(BOOL)preferLogReport;//是否开启日志
-+ (void)setLogLevel:(IJKLogLevel)logLevel;//设置指定位置log输出
-+ (BOOL)checkIfFFmpegVersionMatch:(BOOL)showAlert;//检查ffmpeg版本匹配
-+ (BOOL)checkIfPlayerVersionMatch:(BOOL)showAlert
-                          version:(NSString *)version;//检查player版本匹配
-- (void)didShutdown;//关闭
+///设置frame
+- (void)setViewFrame:(CGRect)frame;
+///有背景方式暂停
+- (void)setPauseInBackground:(BOOL)pause;
+///获取背景是否暂停 NO=后台不暂停 YES=后台暂停
+- (BOOL)getPauseInBackground;
+///解码器是否开启 是否开始解码
+- (BOOL)isVideoToolboxOpen;
+///是否开启日志
++ (void)setLogReport:(BOOL)preferLogReport;
+///设置指定位置log输出
++ (void)setLogLevel:(MZLogLevel)logLevel;
+///检查ffmpeg版本匹配
++ (BOOL)checkIfFFmpegVersionMatch:(BOOL)showAlert;
+///检查player版本匹配
++ (BOOL)checkIfPlayerVersionMatch:(BOOL)showAlert version:(NSString *)version;
+///关闭
+- (void)didShutdown;
 ```
 MZPlayerDelegate 播放状态回调
 
@@ -193,7 +267,6 @@ MZPlayerDelegate 播放状态回调
  播放结束状态 包含异常停止
  */
 - (void)moviePlayBackDidFinish:(MZMPMovieFinishReason)type;
-
 /**
  是否准备完成
  */
@@ -202,52 +275,12 @@ MZPlayerDelegate 播放状态回调
  播放状态回调
  */
 - (void)moviePlayBackStateDidChange:(MZMPMoviePlaybackState)type;
-
 /**
  加载第一个画面
  */
 - (void)moviePlayFirstVideoFrameRendered;
-
-
 ```
 
-MZMediaPlayerViewDelegate 播放器控件回调
-
-```objective-c
-/**
- *  全屏/非全屏切换
- */
-- (void)playerView:(MZMediaPlayerView *)player fullscreen:(BOOL)fullscreen;
-/**
- *  播放失败
- */
-- (void)playerViewFailePlay:(MZMediaPlayerView *)player;
-
-- (BOOL)playerViewWillBeginPlay:(MZMediaPlayerView *)player;
-/**
- 播放按钮
- */
-- (void)playerPlayClick:(BOOL)isPlay;
-/**
- 快进退 进度回调
- */
--(void)playerSeekProgress:(NSTimeInterval)progress;
-
-/**
- 快进退 手势回调
- */
--(void)playerSeekLocation:(float)location;
-
-/**
- 声音大小手势回调
- */
--(void)playerVoiceSize:(float)size;
-/**
- 亮度手势回调
- */
--(void)playerLuminance:(float)luminance;
-- (void)isPlayToolsShow:(BOOL)isShow;//是否显示下方工具栏
-```
 ### **1.3业务功能控制器API及回调说明**
 MZSDKBusinessManager管理器方法介绍
 ```objective-c
@@ -496,6 +529,11 @@ MZCaptureSessionPreset360x640 = 0,//低分辨率
 MZCaptureSessionPreset540x960 = 1,//中分辨率
 MZCaptureSessionPreset720x1280 = 2//高分辨率
 ```
+
+MZMediaControlInterfaceOrientation播放器控制栏的UI版本
+MZMediaControlInterfaceOrientationMaskAll_old = 0,//播放器控制栏（横屏/二分屏自适应）旧版
+MZMediaControlInterfaceOrientationMaskAll_new,//播放器控制栏（横屏/二分屏自适应）新版
+MZMediaControlInterfaceOrientationMaskPortrait,//播放器控制栏（纯竖屏版本）
 
 # 3. 下载器
 ## 3.1 下载任务回调
