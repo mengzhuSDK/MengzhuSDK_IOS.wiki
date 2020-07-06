@@ -105,16 +105,47 @@ mz_rtmp_state//参考AIP介绍
 MZMediaPlayerView 方法介绍
 
 ```objective-c
--(void)playerViewWithUrl:(NSString*)urlString WithView:(UIView*)view WithDelegate:(UIViewController*)viewController;//初始化播放器
-- (void)setIsFullScreen:(BOOL)isFullScreen;//是否全屏
-- (void)playerWillShow;//显示播放
-- (void)playerWillHide;//隐藏播放
--(void)pausePlayer;//暂停
--(void)startPlayer;//开始播放
--(void)seekTo:(NSTimeInterval*)progress;//快进退
-- (void)showPreviewImage:(NSString *)imagePath;//网络预览图
-- (void)showLocalPreviewImage:(NSString *)imageName;//本地预览图
+/**
+ * @brief 播放
+ *
+ * @param URLString 直播地址/视频地址
+ * @param isLive 是否是直播
+ * @param showView 展示在哪个view上
+ * @param delegate 代理
+ * @param interfaceOrientation 使用哪套播放器控制UI，详见 MZMediaControlInterfaceOrientation
+ * @param movieModel 播放模型
+ *
+ */
+- (void)playWithURLString:(NSString *)URLString isLive:(BOOL)isLive showView:(UIView*)showView delegate:(id)delegate interfaceOrientation:(MZMediaControlInterfaceOrientation)interfaceOrientation movieModel:(MZMPMovieScalingMode)movieModel;
+
+///显示播放
+- (void)playerWillShow;
+///隐藏播放
+- (void)playerWillHide;
+///暂停播放
+- (void)pausePlayer;
+///开始播放
+- (void)startPlayer;
+///快进退
+- (void)seekTo:(NSTimeInterval)progress;
+///网络预览图
+- (void)showPreviewImage:(NSString *)imagePath;
+///本地预览图
+- (void)showLocalPreviewImage:(NSString *)imageName;
+///被动转换横竖屏,非用户点击。
+- (void)fullScreen;
+///主动隐藏播放栏
+- (void)hideMediaControl;
+///更新全屏按钮是否选中
+- (void)updateFullscreenIsSelected:(BOOL)isSelected;
+///设置控制栏延迟隐藏的秒数,默认为5秒
+- (void)updateSecondOfAfterDelayToHide:(double)second;
+///设置横屏下，播放控制栏从右侧偏移向左(MZMediaControlInterfaceOrientationMaskAll_new有效)
+- (void)landSpaceRightToInset:(CGFloat)rightInset;
+///设置竖屏全屏播放下，播放控制栏从右侧偏移向左(MZMediaControlInterfaceOrientationMaskPortrait有效)
+- (void)portraitRightToInset:(CGFloat)rightInset;
 ```
+
 MZMediaPlayerView 变量介绍
 ```objective-c
 @property (nonatomic, weak)   id<MZMediaPlayerViewDelegate> delegate;//播放器UI控制delegate
