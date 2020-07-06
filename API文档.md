@@ -281,20 +281,29 @@ MZPlayerDelegate 播放状态回调
 - (void)moviePlayFirstVideoFrameRendered;
 ```
 
-### **1.3业务功能控制器API及回调说明**
+### **1.3 业务功能控制器API及回调说明**
+MZSDKInitManager管理器方法介绍
+///实例化SDK
+-(void)initSDK:(void (^)(id responseObject))success failure:(void(^)(NSError*error))failure;
+
 MZSDKBusinessManager管理器方法介绍
 ```objective-c
-//获取主播信息
+///获取主播信息
 + (void)reqHostInfo:(NSString*)ticketId success:(void (^)(MZHostModel*  responseObject))success failure:(void (^)(NSError *error))failure;
-//视频详情
+///视频详情
 + (void)reqPlayInfo:(NSString*)ticketId success:(void (^)(MZMoviePlayerModel*  responseObject))success failure:(void (^)(NSError *error))failure;
-
-//回放历史数据
+///回放历史数据
 +(void)reqChatHistoryWith :(NSString *)ticketId  offset : (NSInteger)offset limit :(NSInteger)limit last_id:(NSString *)last_id success:(void(^)(NSMutableArray *responseObject))success failure:(void(^)(NSError * error))failure;
-//活动商品列表
+///活动商品列表
 +(void)reqGoodsList:(NSString *)ticketId offset : (NSInteger)offset limit :(NSInteger)limit success:(void(^)(id responseObject))success failure:(void(^)(NSError * error))failure;
-//获取在线用户
+///获取在线用户
 +(void)reqGetUserList:(NSString *)ticketId offset :(NSInteger)offset limit :(NSInteger)limit success:(void(^)(id responseObject))success failure:(void(^)(NSError * error))failure;
+///点赞
++(void)reqPostPraise:(NSString *)ticketId channel_id:(NSString *)channel_id praises:(NSString *)praises chat_uid:(NSString *)chat_uid success:(void(^)(id responseObject))success failure:(void(^)(NSError * error))failure;
+///设置是否debug
++(void)setDebug:(BOOL)isDebug;
+///获取是否debug
++(BOOL)isDebug;
 
 /**
  * 开始直播
@@ -350,84 +359,72 @@ MZHostModel介绍
 ```
 MZMoviePlayerModel介绍
 ```objective-c
-@property (nonatomic,strong) NSString * channel_id;//频道ID
-@property (nonatomic,strong) NSString * cover;//活动封面
-@property (nonatomic,assign) int status;// 直播状态 1:直播 2:回放 3:断流
-@property (nonatomic,assign) int live_type; // 直播类型 0:视频 1:语音
-@property (nonatomic ,strong)NSString *popular;//活动pv
-@property (nonatomic ,strong)MZMoviePlayerMsg_conf *msg_config;
-@property (nonatomic ,strong)MZMoviePlayerChat_conf *chat_config;
-@property (nonatomic ,strong)MZMoviePlayerVideoModel *video;
-@property (nonatomic ,strong)NSString *chat_uid;
-@property (nonatomic,assign) int view_mode;// 观看权限 1:免费 2:vip 3:付费 4:密码  5:白名单观看 6:F码观看
-@property (nonatomic ,strong)NSString *ticket_id;
-@property (nonatomic,assign) int user_status;// 用户状态 1:正常 2:被踢出 3:禁言
-@property (nonatomic ,strong)NSString *like_num;// 用户点赞数量
-@property (nonatomic,strong)NSString *uv;
-@property (nonatomic,assign)int *live_style;// 直播样式 0:横屏 1:竖屏
+@property (nonatomic, strong) NSString * channel_id;//频道ID
+@property (nonatomic, strong) NSString * cover;//活动封面
+@property (nonatomic, assign) int status;// 直播状态 1:直播 2:回放 3:断流
+@property (nonatomic, assign) int live_type; // 直播类型 0:视频 1:语音
+@property (nonatomic, strong) NSString *popular;//活动pv
+@property (nonatomic, strong) MZMoviePlayerMsg_conf *msg_config;
+@property (nonatomic, strong) MZMoviePlayerChat_conf *chat_config;
+@property (nonatomic, strong) MZMoviePlayerVideoModel *video;
+@property (nonatomic, strong) NSString *chat_uid;
+@property (nonatomic, assign) int view_mode;// 观看权限 1:免费 2:vip 3:付费 4:密码  5:白名单观看 6:F码观看
+@property (nonatomic, strong) NSString *ticket_id;
+@property (nonatomic, assign) int user_status;// 用户状态 1:正常 2:被踢出 3:禁言
+@property (nonatomic, strong) NSString *like_num;// 用户点赞数量
+@property (nonatomic, strong) NSString *uv;
+@property (nonatomic, assign) int *live_style;// 直播样式 0:横屏 1:竖屏
 ```
 MZMoviePlayerVideoModel介绍
 ```objective-c
-@property (nonatomic ,strong)NSString *url;//播放url
-@property (nonatomic ,strong)NSString *http_url;//http地址
+@property (nonatomic, strong) NSString *url;//播放url
+@property (nonatomic, strong) NSString *http_url;//http地址
 ```
 MZMoviePlayerChat_conf介绍
 ```objective-c
-@property (nonatomic ,strong)NSString *pub_url;//发消息地址
-@property (nonatomic ,strong)NSString *receive_url;//收消息地址
-@property (nonatomic ,strong)NSString *room;//房间id
-@property (nonatomic ,strong)NSString *chat_uid;//自己在直播间内的id
+@property (nonatomic, strong) NSString *pub_url;//发消息地址
+@property (nonatomic, strong) NSString *receive_url;//收消息地址
+@property (nonatomic, strong) NSString *room;//房间id
+@property (nonatomic, strong) NSString *chat_uid;//自己在直播间内的id
 ```
 MZMoviePlayerMsg_conf介绍
 ```objective-c
-@property (nonatomic ,strong)NSString *msg_srv;
-@property (nonatomic ,strong)NSString *msg_listen_srv;
-@property (nonatomic ,strong)NSString *pub_url;
-@property (nonatomic ,strong)NSString *msg_online_srv;//长连接地址
-@property (nonatomic ,strong)NSString *domain;
-@property (nonatomic ,strong)NSString *room;
-@property (nonatomic ,strong)NSString *msg_token;//消息token
-@property (nonatomic ,strong)NSString *chat_uid;
+@property (nonatomic, strong) NSString *msg_srv;
+@property (nonatomic, strong) NSString *msg_listen_srv;
+@property (nonatomic, strong) NSString *pub_url;
+@property (nonatomic, strong) NSString *msg_online_srv;//长连接地址
+@property (nonatomic, strong) NSString *domain;
+@property (nonatomic, strong) NSString *room;
+@property (nonatomic, strong) NSString *msg_token;//消息token
+@property (nonatomic, strong) NSString *chat_uid;
 ```
 ### **1.4互动消息控制器API及回调说明**
 MZChatKitManager介绍
 ```objective-c
-/*!
- 直播发送聊天信息
- */
- +(void)sendText:(NSString *)msgText host:(NSString *)hostUrl token:(NSString *)token userID:(NSString*)userID userNickName:(NSString*)userNickName userAvatar:(NSString*)userAvatar isBarrage:(BOOL)isBarrage success:(void(^)(MZLongPollDataModel * msgModel))success failure:(void(^)(NSError * error))failure;
+///直播发送聊天信息
+ + (void)sendText:(NSString *)msgText host:(NSString *)hostUrl token:(NSString *)token userID:(NSString*)userID userNickName:(NSString*)userNickName userAvatar:(NSString*)userAvatar isBarrage:(BOOL)isBarrage success:(void(^)(MZLongPollDataModel * msgModel))success failure:(void(^)(NSError * error))failure;
 
-/*!
- 直播长连接
- */
+///直播长连接
 - (void)setLongPoll:(NSString *)receive_url;
-/*!
- 断开直播长连接
- */
+///断开直播长连接
 - (void)closeLongPoll;
 
-//直播发起不需要连接socketIO
-/*!
- 直播socketIO
- */
+///直播socketIO
 - (void)setSocketIO:(NSString *)srv token:(NSString*)token block:(socketCreatBlock)block;
-/*!
- 关闭直播socketIO
- */
+///关闭直播socketIO
+- (void)sendSocketMessageWithEvent:(NSString *)event content:(NSArray *)content;
 
--(void)sendSocketMessageWithEvent:(NSString *)event content:(NSArray *)content;
-
-
+///启动即时消息及socket
+- (void)startTimelyChar:(NSString *)ticket_id receive_url:(NSString *)receive_url srv:(NSString *)srv token:(NSString *)token;
+///关闭Socket
 - (void)closeSocketIO;
-//启动及时消息及socket
--(void)startTimelyChar:(NSString*)ticket_id receive_url:(NSString*)receive_url srv:(NSString *)srv token:(NSString*)token;
 ```
 MZChatKitDelegate回调介绍
 ```objective-c
 /*!
  直播时参会人数发生变化
  */
--(void)activityOnlineNumberdidchange:(NSString * )onlineNo;
+-(void)activityOnlineNumberdidchange:(NSString *)onlineNo;
 /*!
  直播时礼物数发生变化
  */
@@ -435,7 +432,7 @@ MZChatKitDelegate回调介绍
 /*!
  直播时收到一条新消息
  */
--(void)activityGetNewMsg:(MZLongPollDataModel * )msg;
+-(void)activityGetNewMsg:(MZLongPollDataModel *)msg;
 ```
 MZLongPollDataModel介绍
 ```objective-c
@@ -446,23 +443,23 @@ MZLongPollDataModel介绍
 + (MZLongPollDataModel *)initWithChatHistoryDict:(NSDictionary *)dictionary;
 ```
 ```objective-c
-@property (nonatomic ,copy) NSString *id ;
-@property (nonatomic,copy) NSString * userId;
-@property (nonatomic,copy) NSString * accountId;
-@property (nonatomic,copy) NSString * userName;
-@property (nonatomic,copy) NSString * userAvatar;
-@property (nonatomic,copy) NSString * room;
-@property (nonatomic,assign) MsgType    event; //消息类型
-@property (nonatomic,copy) NSString * time;
-@property (nonatomic,copy) NSString * app;
-@property (nonatomic,copy) NSString * realRoom;
-@property (nonatomic,assign) UserRoleType role;
-@property (nonatomic,strong) MZActMsg * data;
-@property (nonatomic,strong)NSString    *goods_name;
-@property (nonatomic,assign)int         goods_id;
-@property (nonatomic,strong)NSString    *goods_pic;
-@property (nonatomic,assign)int         buy_num;
-@property (nonatomic,strong) NSString * imgSrc;
+@property (nonatomic,   copy) NSString * id;
+@property (nonatomic,   copy) NSString * userId;
+@property (nonatomic,   copy) NSString * accountId;
+@property (nonatomic,   copy) NSString * userName;
+@property (nonatomic,   copy) NSString * userAvatar;
+@property (nonatomic,   copy) NSString * room;
+@property (nonatomic, assign) MsgType    event; //消息类型
+@property (nonatomic,   copy) NSString * time;
+@property (nonatomic,   copy) NSString * app;
+@property (nonatomic,   copy) NSString * realRoom;
+@property (nonatomic, assign) UserRoleType role;
+@property (nonatomic, strong) MZActMsg * data;
+@property (nonatomic, strong) NSString * goods_name;
+@property (nonatomic, assign) int      goods_id;
+@property (nonatomic, strong) NSString * goods_pic;
+@property (nonatomic, assign) int      buy_num;
+@property (nonatomic, strong) NSString * imgSrc;
 ```
 # **2.枚举、状态常亮、错误码描述**
 ### **2.1播放器枚举介绍**
@@ -506,8 +503,6 @@ MZMPMoviePlaybackStateSeekingBackward,//后退
 MZInitPlayerError//播放错误
 ```
 
-
-
 ### **2.2推流枚举**
 mz_rtmp_state推流状态
 
@@ -531,9 +526,11 @@ MZCaptureSessionPreset720x1280 = 2//高分辨率
 ```
 
 MZMediaControlInterfaceOrientation播放器控制栏的UI版本
+```objective-c
 MZMediaControlInterfaceOrientationMaskAll_old = 0,//播放器控制栏（横屏/二分屏自适应）旧版
 MZMediaControlInterfaceOrientationMaskAll_new,//播放器控制栏（横屏/二分屏自适应）新版
 MZMediaControlInterfaceOrientationMaskPortrait,//播放器控制栏（纯竖屏版本）
+```
 
 # 3. 下载器
 ## 3.1 下载任务回调
