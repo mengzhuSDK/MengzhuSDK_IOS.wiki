@@ -140,6 +140,8 @@ MZMediaPlayerView - 视频展示的界面和控制栏工具（demo里的视频�
 - (void)updateFullscreenIsSelected:(BOOL)isSelected;
 ///设置控制栏延迟隐藏的秒数,默认为5秒
 - (void)updateSecondOfAfterDelayToHide:(double)second;
+///设置控制栏常驻
+- (void)updateToolToHideAtDistantFuture;
 ///设置横屏下，播放控制栏从右侧偏移向左(MZMediaControlInterfaceOrientationMaskAll_new有效)
 - (void)landSpaceRightToInset:(CGFloat)rightInset;
 ///设置竖屏全屏播放下，播放控制栏从右侧偏移向左(MZMediaControlInterfaceOrientationMaskPortrait有效)
