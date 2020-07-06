@@ -1,10 +1,10 @@
-本文介绍IOS 推拉流SDK 控制器内所有API方法，及错误码或枚举
+本文介绍IOS 推流，拉流、下载器、业务请求等所有API方法，及错误码或枚举
 
-# **1. 控制器API及监听回调说明**
-- manager是所有功能的控制器，具体功能及使用方式请查看demo或开发指南。
+# **1. 推流控制器API及监听回调说明**
+- MZPushStreamManager是所有功能的控制器，具体功能及使用方式请查看demo或开发指南。
 - 监听回调是指功能操作、状态、错误等SDK发起的异步监听回调。
 
-## **1. 1推流控制器API及回调说明**
+## **1.1 推流控制器API及回调说明**
 - MZPushStreamManager 管理器介绍
 
 ```objective-c
@@ -15,7 +15,7 @@
 /**
  * 初始化
  *
- * @param videoSessionPreset 视频分辨率(码率，帧率fps, 都是根据分辨率自动配置的最优选项)
+ * @param videoSessionPreset 视频分辨率(码率，帧率fps, 都是根据分辨率自动配置的最优选项)推荐此方法
  * @param outputImageOrientation 直播方向
  * @return self
  */
@@ -101,7 +101,7 @@ mz_rtmp_state//参考AIP介绍
 -(void) videoBitrateCurrentBandwidth:(CGFloat)currentBandwidth;
 ```
 
-## **1. 2播放控制器API及回调说明**
+## **1.2 播放控制器API及回调说明**
 MZMediaPlayerView 方法介绍
 
 ```objective-c
