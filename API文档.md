@@ -436,13 +436,6 @@ MZChatKitDelegate回调介绍
 ```
 MZLongPollDataModel介绍
 ```objective-c
-//数据解析
-+(MZLongPollDataModel *)initWithDict:(NSDictionary *)data;
-
-//历史数据解析
-+ (MZLongPollDataModel *)initWithChatHistoryDict:(NSDictionary *)dictionary;
-```
-```objective-c
 @property (nonatomic,   copy) NSString * id;
 @property (nonatomic,   copy) NSString * userId;
 @property (nonatomic,   copy) NSString * accountId;
@@ -460,6 +453,12 @@ MZLongPollDataModel介绍
 @property (nonatomic, strong) NSString * goods_pic;
 @property (nonatomic, assign) int      buy_num;
 @property (nonatomic, strong) NSString * imgSrc;
+
+//数据解析
++(MZLongPollDataModel *)initWithDict:(NSDictionary *)data;
+
+//历史数据解析
++ (MZLongPollDataModel *)initWithChatHistoryDict:(NSDictionary *)dictionary;
 ```
 # **2.枚举、状态常亮、错误码描述**
 ### **2.1播放器枚举介绍**
