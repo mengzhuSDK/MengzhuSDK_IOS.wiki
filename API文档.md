@@ -283,7 +283,7 @@ MZPlayerDelegate 播放状态回调
 - (void)moviePlayFirstVideoFrameRendered;
 ```
 
-投屏功能
+MZDLNA 投屏功能
 ```objective-c
 /**
  搜设备
@@ -331,7 +331,7 @@ MZPlayerDelegate 播放状态回调
 - (void)playTheURL:(NSString *)url;
 ```
 
-投屏代理
+MZDLNADelegate 投屏代理
 ```objective-c
 @protocol MZDLNADelegate <NSObject>
 
@@ -348,7 +348,7 @@ MZPlayerDelegate 播放状态回调
 - (void)dlnaStartPlay;
 ```
 
-弹幕功能
+MZBarrageManager 弹幕功能
 ```objective-c
 /**
  * @brief 打开展示弹幕功能
@@ -380,7 +380,7 @@ MZPlayerDelegate 播放状态回调
 + (void)destory;
 ```
 
-防录屏功能
+MZPreventRecordScreenLabel 防录屏功能
 ```objective-c
 /// 显示防录屏label
 + (void)showRandomLabelWithShowView:(UIView *)showView text:(NSString *)text;
@@ -389,7 +389,7 @@ MZPlayerDelegate 播放状态回调
 + (void)hideRandomLabel;
 ```
 
-小屏幕播放
+MZSmallPlayerView 小窗口播放
 ```objective-c
 /// 显示小窗口播放
 + (void)show:(MZMediaPlayerView *)playView finished:(void(^)(void))finished;
