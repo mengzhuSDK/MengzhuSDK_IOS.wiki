@@ -283,6 +283,121 @@ MZPlayerDelegate 播放状态回调
 - (void)moviePlayFirstVideoFrameRendered;
 ```
 
+投屏功能
+```objective-c
+/**
+ 搜设备
+ */
+- (void)startSearch;
+
+/**
+ DLNA投屏
+ */
+- (void)startDLNA;
+/**
+ DLNA投屏(首先停止)---投屏不了可以使用这个方法
+ ** 【流程: 停止 ->设置代理 ->设置Url -> 播放】
+ */
+- (void)startDLNAAfterStop;
+
+/**
+ 退出DLNA
+ */
+- (void)endDLNA;
+
+/**
+ 播放
+ */
+- (void)dlnaPlay;
+
+/**
+ 暂停
+ */
+- (void)dlnaPause;
+
+/**
+ 设置音量 volume建议传0-100之间字符串
+ */
+- (void)volumeChanged:(NSString *)volume;
+
+/**
+ 设置播放进度 seek单位是秒
+ */
+- (void)seekChanged:(NSInteger)seek;
+
+/**
+ 播放切集
+ */
+- (void)playTheURL:(NSString *)url;
+```
+
+投屏代理
+```objective-c
+@protocol MZDLNADelegate <NSObject>
+
+@optional
+/**
+ DLNA局域网搜索设备结果
+ @param devicesArray <MZCLUPnPDevice *> 搜索到的设备
+ */
+- (void)searchDLNAResult:(NSArray *)devicesArray;
+
+/**
+ 投屏成功开始播放
+ */
+- (void)dlnaStartPlay;
+```
+
+弹幕功能
+```objective-c
+/**
+ * @brief 打开展示弹幕功能
+ *
+ * @param view 弹幕展示的view
+ */
++ (void)startWithView:(UIView *)view;
+
+/**
+ * @brief 发送弹幕
+ *
+ * @param message 消息内容，为空不发
+ * @param userName 发消息的人的名字
+ * @param avatar 发消息的人的头像地址
+ * @param isMe 是否是自己发的消息
+ * @param result 发送消息的结果回调
+ *
+ */
++ (void)sendBarrageWithMessage:(NSString *)message
+                      userName:(NSString *)userName
+                        avatar:(NSString *)avatar
+                          isMe:(BOOL)isMe
+                        result:(void(^)(BOOL isSuccess, NSError *error))result;
+
+/**
+ * @brief 销毁弹幕功能
+ *
+ */
++ (void)destory;
+```
+
+防录屏功能
+```objective-c
+/// 显示防录屏label
++ (void)showRandomLabelWithShowView:(UIView *)showView text:(NSString *)text;
+
+/// 隐藏防录屏label
++ (void)hideRandomLabel;
+```
+
+小屏幕播放
+```objective-c
+/// 显示小窗口播放
++ (void)show:(MZMediaPlayerView *)playView finished:(void(^)(void))finished;
+
+/// 隐藏小窗口
++ (void)hide;
+```
+
 ### **1.3 业务功能控制器API及回调说明**
 MZSDKInitManager管理器方法介绍
 ///实例化SDK
