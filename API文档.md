@@ -399,7 +399,9 @@ MZSmallPlayerView 小窗口播放
 ```
 
 ### **1.3 业务功能控制器API及回调说明**
+
 MZSDKInitManager管理器方法介绍
+
 ///实例化SDK
 -(void)initSDK:(void (^)(id responseObject))success failure:(void(^)(NSError*error))failure;
 
