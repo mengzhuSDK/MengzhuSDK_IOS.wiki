@@ -19,7 +19,7 @@
  * @param outputImageOrientation 直播方向
  * @return self
  */
--(instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
+- (instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
 MZCaptureSessionPreset//参考AIP介绍
 /**
@@ -31,7 +31,7 @@ MZCaptureSessionPreset//参考AIP介绍
  * @param outputImageOrientation 直播方向
  * @return self
  */
--(instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
+- (instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
                               videoBitRate:(NSUInteger)videoBitRate
                             videoFrameRate:(NSUInteger)videoFrameRate
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
@@ -42,19 +42,19 @@ MZCaptureSessionPreset//参考AIP介绍
  * @param rtmpUrl 推流地址
  * @return 是否成功
  */
--(BOOL)startCaptureWithRtmpUrl:(NSString *)rtmpUrl;
+- (BOOL)startCaptureWithRtmpUrl:(NSString *)rtmpUrl;
 
 /**
  * 停止直播
  */
--(void)stopCapture;
+- (void)stopCapture;
 
 /**
  * 切换摄像头
  *
  * @param isFront 是否设置为前置摄像头
  */
--(void)switchCameraIsFront:(BOOL)isFront;
+- (void)switchCameraIsFront:(BOOL)isFront;
 
 /**
  * 美颜开关
@@ -64,22 +64,22 @@ MZCaptureSessionPreset//参考AIP介绍
 /**
  * 镜像开关
  */
--(void)setMirroring:(BOOL)isMirroring;
+- (void)setMirroring:(BOOL)isMirroring;
 
 /**
  * 设置是否静音
  */
--(void)setMute:(BOOL)isMute;
+- (void)setMute:(BOOL)isMute;
 
 /**
  * 开启闪光灯（只有后置摄像头有此功能）
  */
--(BOOL)setTorch:(BOOL)isTorch;
+- (BOOL)setTorch:(BOOL)isTorch;
 
 /**
  * 是否正在推流
  */
--(BOOL)isCapturing;
+- (BOOL)isCapturing;
 
 ```
 - MZAVCaptureDelegate 回调介绍
@@ -91,14 +91,14 @@ MZCaptureSessionPreset//参考AIP介绍
  * @param fromState 更改前的状态
  * @param toState 更改后的状态
  */
--(void)avCapture:(mz_rtmp_state) fromState toState:(mz_rtmp_state) toState;//推流状态回调
+- (void)avCapture:(mz_rtmp_state) fromState toState:(mz_rtmp_state) toState;//推流状态回调
 mz_rtmp_state//参考AIP介绍
 /**
  * 获取实时码率
  *
  * @param currentBandwidth 带宽
  */
--(void)videoBitrateCurrentBandwidth:(CGFloat)currentBandwidth;
+- (void)videoBitrateCurrentBandwidth:(CGFloat)currentBandwidth;
 ```
 
 ## **1.2 播放控制器API及回调说明**
@@ -404,7 +404,7 @@ MZSDKInitManager管理器方法介绍
 
 ```objective-c
 ///实例化SDK
--(void)initSDK:(void (^)(id responseObject))success failure:(void(^)(NSError*error))failure;
+- (void)initSDK:(void (^)(id responseObject))success failure:(void(^)(NSError*error))failure;
 ```
 
 MZSDKBusinessManager管理器方法介绍
@@ -545,15 +545,15 @@ MZChatKitDelegate回调介绍
 /*!
  直播时参会人数发生变化
  */
--(void)activityOnlineNumberdidchange:(NSString *)onlineNo;
+- (void)activityOnlineNumberdidchange:(NSString *)onlineNo;
 /*!
  直播时礼物数发生变化
  */
--(void)activityOnlineNumGiftchange:(NSString *)onlineGiftMoney;
+- (void)activityOnlineNumGiftchange:(NSString *)onlineGiftMoney;
 /*!
  直播时收到一条新消息
  */
--(void)activityGetNewMsg:(MZLongPollDataModel *)msg;
+- (void)activityGetNewMsg:(MZLongPollDataModel *)msg;
 ```
 MZLongPollDataModel介绍
 ```objective-c
@@ -657,15 +657,15 @@ MZMediaControlInterfaceOrientationMaskPortrait,//播放器控制栏（纯竖屏�
 /**
  单个任务下载成功
  */
--(void)downloaderFinished:(MZDownLoader *)download;
+- (void)downloaderFinished:(MZDownLoader *)download;
 /**
  单个任务下载失败
  */
--(void)downloaderFailed:(MZDownLoader *)download;
+- (void)downloaderFailed:(MZDownLoader *)download;
 /**
  单个任务的下载进度
  */
--(void)downloader:(MZDownLoader *)download Progress:(double)progess;
+- (void)downloader:(MZDownLoader *)download Progress:(double)progess;
 /**
  单个任务下载开始/继续
  */
