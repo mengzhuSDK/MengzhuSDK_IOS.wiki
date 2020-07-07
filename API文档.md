@@ -402,8 +402,10 @@ MZSmallPlayerView 小窗口播放
 
 MZSDKInitManager管理器方法介绍
 
+```objective-c
 ///实例化SDK
 -(void)initSDK:(void (^)(id responseObject))success failure:(void(^)(NSError*error))failure;
+```
 
 MZSDKBusinessManager管理器方法介绍
 ```objective-c
