@@ -555,7 +555,6 @@ MZLongPollDataModel介绍
 ```objective-c
 @property (nonatomic,   copy) NSString * id;
 @property (nonatomic,   copy) NSString * userId;
-@property (nonatomic,   copy) NSString * accountId;
 @property (nonatomic,   copy) NSString * userName;
 @property (nonatomic,   copy) NSString * userAvatar;
 @property (nonatomic,   copy) NSString * room;
