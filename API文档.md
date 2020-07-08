@@ -9,7 +9,7 @@
 
 ```objective-c
 //状态变化回调
-@property (nonatomic, weak) id<MZAVCaptureDelegate> stateDelegate;
+@property (nonatomic,   weak) id<MZAVCaptureDelegate> stateDelegate;
 //预览view
 @property (nonatomic, strong) UIView *preview;
 /**
@@ -89,7 +89,7 @@
  * @param fromState 更改前的状态
  * @param toState 更改后的状态
  */
-- (void)avCapture:(mz_rtmp_state) fromState toState:(mz_rtmp_state) toState;//推流状态回调
+- (void)avCapture:(mz_rtmp_state)fromState toState:(mz_rtmp_state)toState;//推流状态回调
 mz_rtmp_state//参考AIP介绍
 /**
  * 获取实时码率
