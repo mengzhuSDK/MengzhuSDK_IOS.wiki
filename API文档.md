@@ -13,19 +13,18 @@
 //预览view
 @property (nonatomic, strong) UIView *preview;
 /**
- * 初始化
+ * 初始化 推荐此方法 (码率，帧率fps, 都是根据分辨率自动配置的最优选项)
  *
- * @param videoSessionPreset 视频分辨率(码率，帧率fps, 都是根据分辨率自动配置的最优选项)推荐此方法
+ * @param videoSessionPreset 视频分辨率 参考 MZCaptureSessionPreset
  * @param outputImageOrientation 直播方向
  * @return self
  */
 - (instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
-MZCaptureSessionPreset//参考AIP介绍
 /**
  * 初始化
  *
- * @param videoSessionPreset 分辨率
+ * @param videoSessionPreset 视频分辨率 参考 MZCaptureSessionPreset
  * @param videoBitRate 码率 单位是 bps
  * @param videoFrameRate 帧率fps
  * @param outputImageOrientation 直播方向
@@ -35,7 +34,6 @@ MZCaptureSessionPreset//参考AIP介绍
                               videoBitRate:(NSUInteger)videoBitRate
                             videoFrameRate:(NSUInteger)videoFrameRate
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
-MZCaptureSessionPreset//参考AIP介绍
 /**
  * 开始直播
  *
