@@ -148,8 +148,8 @@ MZMediaPlayerView - 视频展示的界面和控制栏工具（demo里的视频�
 
 MZMediaPlayerView 变量介绍
 ```objective-c
-@property (nonatomic, weak)   id<MZMediaPlayerViewToolDelegate> toolDelegate;//工具栏代理
-@property (nonatomic, weak)   id<MZMediaPlayerViewPlayDelegate> playDelegate;//播放器代理
+@property (nonatomic,   weak)   id<MZMediaPlayerViewToolDelegate> toolDelegate;//工具栏代理
+@property (nonatomic,   weak)   id<MZMediaPlayerViewPlayDelegate> playDelegate;//播放器代理
 
 @property (nonatomic, assign) BOOL                        shouldAutoplay;//是否自动播放
 @property (nonatomic, assign) BOOL                        isFullScreen;//是否全屏播放
