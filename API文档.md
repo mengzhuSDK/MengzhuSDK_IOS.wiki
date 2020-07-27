@@ -8,12 +8,11 @@
 - MZPushStreamManager 管理器介绍
 
 ```objective-c
-//状态变化回调
-@property (nonatomic,   weak) id<MZAVCaptureDelegate> stateDelegate;
-//预览view
-@property (nonatomic, strong) UIView *preview;
+@property (nonatomic,   weak) id<MZAVCaptureDelegate> stateDelegate;//状态变化回调
+@property (nonatomic, strong) UIView *preview;//预览view
+
 /**
- * 初始化 推荐此方法 (码率，帧率fps, 都是根据分辨率自动配置的最优选项)
+ * @brief 视频推流初始化 - 推荐此方法 (码率，帧率fps，音频, 都是根据分辨率自动配置的最优选项)
  *
  * @param videoSessionPreset 视频分辨率 参考 MZCaptureSessionPreset
  * @param outputImageOrientation 直播方向
@@ -21,12 +20,13 @@
  */
 - (instancetype)initWithVideoSessionPreset:(MZCaptureSessionPreset)videoSessionPreset
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
+
 /**
- * 初始化
+ * @brief 视频推流初始化 - 自定义帧率，码率
  *
- * @param videoSessionPreset 视频分辨率 参考 MZCaptureSessionPreset
- * @param videoBitRate 码率 单位是 bps
- * @param videoFrameRate 帧率fps
+ * @param videoSessionPreset 分辨率 参考 MZCaptureSessionPreset
+ * @param videoBitRate 码率 单位是 bps（范围 400*1000 - 1440*1000）
+ * @param videoFrameRate 帧率fps （范围 10 - 30）
  * @param outputImageOrientation 直播方向
  * @return self
  */
@@ -34,6 +34,28 @@
                               videoBitRate:(NSUInteger)videoBitRate
                             videoFrameRate:(NSUInteger)videoFrameRate
                     outputImageOrientation:(UIInterfaceOrientation)outputImageOrientation;
+
+/**
+ * @brief 音频推流初始化 - 推荐此方法 （码率，采样率，都是根据音频质量自动适配的最优选项）（音频推流只支持竖屏）
+ *
+ * @param audioQuality 音频质量
+ * @return self
+ */
+- (instancetype)initWithAudioQuality:(MZLiveAudioQuality)audioQuality;
+
+/**
+ * @brief 音频推流初始化 - 自定义码率，采样率（音频推流只支持竖屏）
+ *
+ * @param numberOfChannels 声道数目(default 2)
+ * @param audioSampleRate 采样率
+ * @param audioBitrate 码率
+ * @return self
+ */
+- (instancetype)initWithAudioQuality:(MZLiveAudioQuality)audioQuality
+                    numberOfChannels:(NSUInteger)numberOfChannels
+                     audioSampleRate:(MZLiveAudioSampleRate)audioSampleRate
+                        audioBitrate:(MZLiveAudioBitRate)audioBitrate;
+
 /**
  * 开始直播
  *
