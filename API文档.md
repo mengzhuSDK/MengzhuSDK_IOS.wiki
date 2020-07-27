@@ -409,6 +409,56 @@ MZPreventRecordScreenLabel 防录屏功能
 
 /// 隐藏防录屏label
 + (void)hideRandomLabel;
+
+/// 更改防录屏的字体颜色
++ (void)updateTextColor:(UIColor *)textColor;
+
+/// 更改防录屏的字号
++ (void)updateFont:(UIFont *)textFont;
+
+/// 更改防录屏的时间间隔 - 最低5秒
++ (void)updateTimeInterval:(NSTimeInterval)timeInterval;
+```
+
+MZMoviePlayerPlaybackRateView 倍速
+```objective-c
+/// 非横屏时点倍速播放
+- (instancetype)initRatePlayWithRate:(MZPlayBackRate)rate;
+
+/// 横屏时点倍速播放
+- (instancetype)initLandscapeRatePlayWithRate:(MZPlayBackRate)rate;
+
+/// 更新倍速按钮的默认字体颜色
+- (void)updateNormalTextColor:(UIColor *)color;
+
+/// 更新倍速按钮的选中字体颜色
+- (void)updateSelectedTextColor:(UIColor *)color;
+
+/// 更新倍速按钮底部的点的颜色
+- (void)updateDotColor:(UIColor *)color;
+
+/// 展示倍速选择UI
+- (void)showInView:(UIView *)view;
+
+/// 重置倍速
+- (void)renewRate;
+```
+
+MZPlaybackRateDelegate 回调
+```objective-c
+/**
+ * @brief 倍速选择回调
+ *
+ * @param rate 倍速的索引
+ * @param rateValue 播放倍速的值 e.g. 0.75/1/1.25/1.5/2
+ */
+- (void)playbackRateChangedWithIndex:(MZPlayBackRate)rate rateValue:(CGFloat)rateValue;
+
+/**
+ * @brief 退出倍速选择界面
+ *
+ */
+-(void)playbackRateViewExit;
 ```
 
 MZSmallPlayerView 小窗口播放
