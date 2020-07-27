@@ -166,6 +166,8 @@ MZMediaPlayerView - 视频展示的界面和控制栏工具（demo里的视频�
 - (void)landSpaceRightToInset:(CGFloat)rightInset;
 ///设置竖屏全屏播放下，播放控制栏从右侧偏移向左(MZMediaControlInterfaceOrientationMaskPortrait有效)
 - (void)portraitRightToInset:(CGFloat)rightInset;
+///是否是音频直播
+- (void)updateIsOnlyAudio:(BOOL)isOnlyAudio;
 ```
 
 MZMediaPlayerView 变量介绍
