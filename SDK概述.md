@@ -114,39 +114,39 @@
     }];
 
 ### **- 配置用户信息**
-- (void)serUserInfoSuccess:(void(^)(BOOL result, NSString *errorString))success {
-    if (self.ticket_IDTextView.text.length <= 0) {
-        success(NO, @"活动ID不能为空");
-        return;
+    - (void)serUserInfoSuccess:(void(^)(BOOL result, NSString *errorString))success {
+        if (self.ticket_IDTextView.text.length <= 0) {
+            success(NO, @"活动ID不能为空");
+            return;
+        }
+    
+        if (self.UIDTextView.text.length <= 0) {
+            success(NO, @"用户ID不能为空");
+            return;
+        }
+    
+        __block MZUser *user = [[MZUser alloc] init];
+    
+        user.userId = self.UIDTextView.text;
+        user.nickName = self.nameTextView.text;
+        user.avatar = self.avatarTextView.text;
+    
+    #warning - 用户自己传过来的唯一ID
+        user.uniqueID = @"A1234567B";
+    
+    #warning - 请输入分配给你们的appID和secretKey
+        user.appID = MZSDK_AppID;//线上模拟环境(这里需要自己填一下)
+        user.secretKey = MZSDK_SecretKey;
+    
+        if (user.appID.length <= 0 || user.secretKey.length <= 0) {
+            success(NO, @"请配置appId或secretKey");
+            return;
+        }
+    
+        [MZUserServer updateCurrentUser:user];
+    
+        success(YES, @"");
     }
-    
-    if (self.UIDTextView.text.length <= 0) {
-        success(NO, @"用户ID不能为空");
-        return;
-    }
-    
-    __block MZUser *user = [[MZUser alloc] init];
-    
-    user.userId = self.UIDTextView.text;
-    user.nickName = self.nameTextView.text;
-    user.avatar = self.avatarTextView.text;
-    
-#warning - 用户自己传过来的唯一ID
-    user.uniqueID = @"A1234567B";
-    
-#warning - 请输入分配给你们的appID和secretKey
-    user.appID = MZSDK_AppID;//线上模拟环境(这里需要自己填一下)
-    user.secretKey = MZSDK_SecretKey;
-    
-    if (user.appID.length <= 0 || user.secretKey.length <= 0) {
-        success(NO, @"请配置appId或secretKey");
-        return;
-    }
-    
-    [MZUserServer updateCurrentUser:user];
-    
-    success(YES, @"");
-}
   
 ### **- 下载器UI集成**
     MZM3U8DownLoadViewController *downloadVC = [[MZM3U8DownLoadViewController alloc] init];
