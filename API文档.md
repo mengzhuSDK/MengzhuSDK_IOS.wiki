@@ -642,6 +642,13 @@ MZMPMoviePlaybackStateSeekingBackward,//后退
 MZInitPlayerError//播放错误
 ```
 
+MZMediaControlInterfaceOrientation播放器控制栏的UI版本
+```objective-c
+MZMediaControlInterfaceOrientationMaskAll_old = 0,//播放器控制栏（横屏/二分屏自适应）旧版
+MZMediaControlInterfaceOrientationMaskAll_new,//播放器控制栏（横屏/二分屏自适应）新版
+MZMediaControlInterfaceOrientationMaskPortrait,//播放器控制栏（纯竖屏版本）
+```
+
 ### **2.2推流枚举**
 mz_rtmp_state推流状态
 
@@ -664,12 +671,32 @@ MZCaptureSessionPreset540x960 = 1,//中分辨率
 MZCaptureSessionPreset720x1280 = 2//高分辨率
 ```
 
-MZMediaControlInterfaceOrientation播放器控制栏的UI版本
+MZLiveAudioQuality直播音频分质量
+
 ```objective-c
-MZMediaControlInterfaceOrientationMaskAll_old = 0,//播放器控制栏（横屏/二分屏自适应）旧版
-MZMediaControlInterfaceOrientationMaskAll_new,//播放器控制栏（横屏/二分屏自适应）新版
-MZMediaControlInterfaceOrientationMaskPortrait,//播放器控制栏（纯竖屏版本）
+MZLiveAudioQuality_Low = 0,//低质量
+MZLiveAudioQuality_Medium = 1,//中质量
+MZLiveAudioQuality_High = 2,//高质量
+MZLiveAudioQuality_VeryHigh = 3,//超高质量
 ```
+
+MZLiveAudioBitRate直播音频码率
+```objective-c
+MZLiveAudioBitRate_32Kbps = 32000,// 32Kbps 音频码率
+MZLiveAudioBitRate_64Kbps = 64000,// 64Kbps 音频码率
+MZLiveAudioBitRate_96Kbps = 96000,// 96Kbps 音频码率
+MZLiveAudioBitRate_128Kbps = 128000,// 128Kbps 音频码率
+MZLiveAudioBitRate_Default = MZLiveAudioBitRate_96Kbps//默认音频码率，默认为 96Kbps
+```
+
+MZLiveAudioSampleRate直播音频采样率
+```objective-c
+MZLiveAudioSampleRate_16000Hz = 16000,// 16KHz 采样率
+MZLiveAudioSampleRate_44100Hz = 44100,// 44.1KHz 采样率
+MZLiveAudioSampleRate_48000Hz = 48000,// 48KHz 采样率
+MZLiveAudioSampleRate_Default = MZLiveAudioSampleRate_44100Hz// 默认音频采样率，默认为 44.1KHz
+```
+
 
 # 3. 下载器
 ## 3.1 下载任务回调
