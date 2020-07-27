@@ -644,6 +644,14 @@ MZMPMoviePlaybackStateSeekingBackward,//后退
 MZInitPlayerError//播放错误
 ```
 
+MZMPMovieScalingMode播放视频的填充模式
+```objective-c
+MZMPMovieScalingModeNone,       
+MZMPMovieScalingModeAspectFit,  
+MZMPMovieScalingModeAspectFill, 
+MZMPMovieScalingModeFill       
+```
+
 MZMediaControlInterfaceOrientation播放器控制栏的UI版本
 ```objective-c
 MZMediaControlInterfaceOrientationMaskAll_old = 0,//播放器控制栏（横屏/二分屏自适应）旧版
