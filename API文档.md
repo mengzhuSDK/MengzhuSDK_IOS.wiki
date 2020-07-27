@@ -633,6 +633,7 @@ MZHostModel介绍
 @property (nonatomic ,copy) NSString *uid; //用户id
 @property (nonatomic ,copy) NSString *nickname;//用户名
 @property (nonatomic ,copy) NSString *avatar;//用户头像
+@property (nonatomic ,copy) NSString *unique_id;//用户唯一id
 ```
 MZMoviePlayerModel介绍
 ```objective-c
@@ -644,13 +645,24 @@ MZMoviePlayerModel介绍
 @property (nonatomic, strong) MZMoviePlayerMsg_conf *msg_config;
 @property (nonatomic, strong) MZMoviePlayerChat_conf *chat_config;
 @property (nonatomic, strong) MZMoviePlayerVideoModel *video;
-@property (nonatomic, strong) NSString *chat_uid;
+@property (nonatomic, strong) NSString *chat_uid;//自己在聊天室里的id
+@property (nonatomic, strong) NSString *unique_id;//第三方传递过来的唯一id
 @property (nonatomic, assign) int view_mode;// 观看权限 1:免费 2:vip 3:付费 4:密码  5:白名单观看 6:F码观看
-@property (nonatomic, strong) NSString *ticket_id;
+@property (nonatomic, strong) NSString *ticket_id;//活动id
 @property (nonatomic, assign) int user_status;// 用户状态 1:正常 2:被踢出 3:禁言
 @property (nonatomic, strong) NSString *like_num;// 用户点赞数量
-@property (nonatomic, strong) NSString *uv;
+@property (nonatomic, strong) NSString *uv;//uv
 @property (nonatomic, assign) int *live_style;// 直播样式 0:横屏 1:竖屏
+@property (nonatomic,   copy) NSString *webinar_onlines;//进入频道的时候的总在线人数
+@property (nonatomic, assign) BOOL isChat;//聊天室是否可以聊天
+@property (nonatomic, assign) BOOL isBarrage;//聊天室配置是否可以发送弹幕
+@property (nonatomic, assign) BOOL isRecord_screen;//活动是否开启防录屏
+@property (nonatomic, strong) MZRoomNotice *notice;//公告配置
+@property (nonatomic, assign) BOOL isHideChatHistory;//是否隐藏历史记录
+@property (nonatomic, assign) BOOL isShowVote;//是否显示投票
+@property (nonatomic, assign) BOOL isShowDocument;//是否显示文档
+@property (nonatomic, assign) BOOL isShowSign;//是否显示签到
+@property (nonatomic, strong) MZSignInfo *signInfo;//签到配置
 ```
 MZMoviePlayerVideoModel介绍
 ```objective-c
@@ -661,6 +673,7 @@ MZMoviePlayerChat_conf介绍
 ```objective-c
 @property (nonatomic, strong) NSString *pub_url;//发消息地址
 @property (nonatomic, strong) NSString *receive_url;//收消息地址
+@property (nonatomic, strong) NSString *token;//token
 @property (nonatomic, strong) NSString *room;//房间id
 @property (nonatomic, strong) NSString *chat_uid;//自己在直播间内的id
 ```
@@ -675,6 +688,28 @@ MZMoviePlayerMsg_conf介绍
 @property (nonatomic, strong) NSString *msg_token;//消息token
 @property (nonatomic, strong) NSString *chat_uid;
 ```
+MZRoomNotice 公告配置介绍
+```objective-c
+@property (nonatomic, assign) BOOL is_top_notice;//公告是否置顶
+@property (nonatomic,   copy) NSString *notice_content;//公告内容
+```
+
+MZSignInfo 签到配置介绍
+```objective-c
+@property (nonatomic,   copy) NSString *channel_id;//频道ID
+@property (nonatomic,   copy) NSString *ticket_id;//活动ID
+@property (nonatomic,   copy) NSString *title;//投票标题
+@property (nonatomic, assign) int sign_id;//签到的ID
+@property (nonatomic, assign) int status;//签到的状态，0-未开始，1-已开始， 2-已结束
+@property (nonatomic, assign) BOOL is_sign;//是否已经签到
+@property (nonatomic, assign) int delay_time;//延迟多久展示投票界面
+@property (nonatomic, assign) BOOL is_force;//是否强制显示
+@property (nonatomic, assign) int force_type;//1,填写后才可观看   2，可跳过观看
+@property (nonatomic,   copy) NSString *access_url;//签到web地址
+@property (nonatomic, assign) int redirect_sign;//是否显示webView签到
+@property (nonatomic, assign) int is_expired;//是否过期
+```
+
 ### **1.4互动消息控制器API及回调说明**
 MZChatKitManager介绍
 ```objective-c
