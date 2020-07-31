@@ -616,23 +616,13 @@ MZSDKBusinessManager管理器方法介绍
  * @param failure 失败原因回调
  */
 +(void)goToVoteWithTicketId:(NSString *)ticketId voteId:(NSString *)voteId optionId:(NSString *)optionId success:(void(^)(id responseObject))success failure:(void (^)(NSError *))failure;
-
-
-/**
- * 获取登录token
- *
- * @param uniqueId 用户传递过来的唯一Id
- * @param success 成功回调
- * @param failure 失败原因回调
- */
-+(void)getLoginTokenWithUniqueId:(NSString *)uniqueId success:(void(^)(id responseObject))success failure:(void (^)(NSError *))failure;
 ```
 
 MZHostModel介绍
 ```objective-c
-@property (nonatomic ,copy) NSString *uid; //用户id
-@property (nonatomic ,copy) NSString *nickname;//用户名
-@property (nonatomic ,copy) NSString *avatar;//用户头像
+@property (nonatomic ,copy) NSString *uid;//用户内部的id
+@property (nonatomic ,copy) NSString *nickname;//用户名字
+@property (nonatomic ,copy) NSString *avatar;//用户头像地址
 @property (nonatomic ,copy) NSString *unique_id;//用户唯一id
 ```
 MZMoviePlayerModel介绍
@@ -722,7 +712,7 @@ MZChatKitManager介绍
 - (void)closeLongPoll;
 
 ///直播socketIO
-- (void)setSocketIO:(NSString *)srv token:(NSString*)token block:(socketCreatBlock)block;
+- (void)setSocketIO:(NSString *)srv token:(NSString*)token block:(void(^)(BOOL result))block;
 ///关闭直播socketIO
 - (void)sendSocketMessageWithEvent:(NSString *)event content:(NSArray *)content;
 
@@ -730,6 +720,15 @@ MZChatKitManager介绍
 - (void)startTimelyChar:(NSString *)ticket_id receive_url:(NSString *)receive_url srv:(NSString *)srv token:(NSString *)token;
 ///关闭Socket
 - (void)closeSocketIO;
+
+//发送统计事件（play) 自动播放或者开始播放
+- (void)sendStatisticsOfPlayEventWithTicket_id:(NSString *)ticket_id speed:(CGFloat)speed;
+
+//发送统计事件（end）播放暂停/结束 e.g.
+- (void)sendStatisticsOfEndEventWithTicket_id:(NSString *)ticket_id;
+
+//发送切换倍速事件（changeSpeed）
+- (void)sendStatisticsOfChangeSpeedWithTicket_id:(NSString *)ticket_id speed:(CGFloat)speed;
 ```
 MZChatKitDelegate回调介绍
 ```objective-c
