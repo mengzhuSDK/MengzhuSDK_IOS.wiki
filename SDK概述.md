@@ -120,7 +120,8 @@
     }];
 
 ### **- 配置用户信息**
-(void)serUserInfoSuccess:(void(^)(BOOL result, NSString *errorString))success {
+```
+-(void)serUserInfoSuccess:(void(^)(BOOL result, NSString *errorString))success {
     if (self.ticket_IDTextView.text.length <= 0) {
         success(NO, @"活动ID不能为空");
         return;
@@ -151,7 +152,7 @@
     
     success(YES, @"");
 }
-  
+```
 ### **- 下载器UI集成**
     MZM3U8DownLoadViewController *downloadVC = [[MZM3U8DownLoadViewController alloc] init];
     downloadVC.modalPresentationStyle = UIModalPresentationFullScreen;
