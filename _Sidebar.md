@@ -11,4 +11,4 @@
 * [9. 问答和礼物](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/9.问答和礼物)
 * [10. 下载器](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/10.下载器)
 * [11. 版本更新](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/11.版本更新)
-
+* [12. 测试环境和正式环境配置](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/12.测试环境和正式环境配置)
