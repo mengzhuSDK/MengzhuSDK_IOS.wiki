@@ -13,3 +13,4 @@
 * [11. 下载器](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/11.下载器)
 * [12. 上传视频](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/12.上传视频)
 * [13. 版本更新](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/13.版本更新)
+* [14. API文档](https://github.com/mengzhuSDK/MengzhuSDK_IOS/wiki/14.API文档)
